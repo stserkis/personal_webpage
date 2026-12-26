@@ -112,7 +112,7 @@ h1 {
   border-top: 1px solid var(--blue);
 }
 
-/* "Visit the lab →", "All talks →" and similar */
+/* "Visit the lab →", "All events →" and similar */
 .more { margin: 0; font-size: 14px; color: var(--blue); }
 
 /* Places the menu links jump to: brief highlight on arrival */
@@ -150,6 +150,7 @@ h1 {
 .name { font-size: 20px; font-weight: 600; line-height: 29px; color: var(--white); }
 
 .nav { display: flex; flex-wrap: wrap; gap: 8px 30px; font-size: 15px; }
+@media (max-width: 1119px) { .nav { column-gap: 20px; } }  /* keeps the menu on one line on small laptops */
 .nav a { color: rgba(255, 255, 255, .82); }
 .nav a[aria-current] {
   padding-bottom: 2px;
@@ -260,33 +261,25 @@ h1 {
 
 /* 8. Activities: "What else I do"
    ==========================================================================
-   The round icon is exactly as tall as the two lines beside it: from the top
-   of "OUTREACH" to the bottom of "Public seminars". Its size is calculated
-   from the text sizes below, so change those and the icon follows.
-
-   In Source Sans 3 a capital's top sits .348em above the middle of its line,
-   and the baseline sits .312em below it.                                    */
+   The small label and the title are centred on the round icon.              */
 .activities {
-  --label-size: 12px;
-  --label-line: 17px;
-  --title-size: 21px;
-  --title-line: 26px;
-  --lines-gap: 8px;
+  --icon-size: 40px;
+  --lines-gap: 1px;        /* space between "OUTREACH" and "Public talks" */
 
-  --icon-top: calc(var(--label-line) / 2 - var(--label-size) * .348);
-  --icon-bottom: calc(var(--label-line) + var(--lines-gap) + var(--title-line) / 2 + var(--title-size) * .312);
-  --icon-size: calc(var(--icon-bottom) - var(--icon-top));
-
+  /* Icons evenly spaced; the last column is only as wide as its text,
+     so the last item ends at the right edge */
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+  gap: 32px;
 }
 
 .activity {
   display: grid;
-  grid-template-columns: var(--icon-size) minmax(0, 1fr);
+  grid-template-columns: var(--icon-size) auto;
+  justify-content: start;
   column-gap: 18px;
   align-content: start;
+  align-items: center;
 }
 
 .activity-icon {
@@ -294,25 +287,25 @@ h1 {
   place-items: center;
   width: var(--icon-size);
   height: var(--icon-size);
-  margin-top: var(--icon-top);
   border-radius: 50%;
   background: var(--blue);
 }
 .activity-icon svg { width: 52%; height: 52%; }
 
+.activity > div { position: relative; top: 1px; }  /* centres the letters, not just their lines */
+
 .activity .label {
   margin-bottom: var(--lines-gap);
-  font-size: var(--label-size);
-  line-height: var(--label-line);
+  font-size: 12px;
+  line-height: 17px;
   color: var(--blue);
 }
 .activity-title {
   margin: 0;
-  font-size: var(--title-size);
+  font-size: 21px;
   font-weight: 600;
-  line-height: var(--title-line);
+  line-height: 26px;
 }
-.activity .more { grid-column: 2; margin-top: 8px; font-size: 13px; }
 
 
 /* 9. Events: dated rows
@@ -323,7 +316,7 @@ h1 {
 
 .row {
   display: grid;
-  grid-template-columns: 84px 150px minmax(0, 1fr) 260px auto;
+  grid-template-columns: 84px minmax(0, 1fr) 260px 72px;
   align-items: center;
   column-gap: 36px;
   padding: 24px 0;
@@ -341,8 +334,14 @@ h1 {
 .date .mon { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
 .date .day { font-size: 36px; font-weight: 300; line-height: 1.05; color: var(--ink); }
 
-.kind span {
-  display: inline-block;
+.title { font-size: 22px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.place { font-size: 16px; line-height: 1.45; color: var(--ink-muted); }
+.event { font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+
+/* Blue pills: Link and PDF buttons, and the event type on the homepage (not a link) */
+.links { display: flex; flex-direction: column; gap: 8px; }
+.links a,
+.kind {
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--blue);
@@ -350,12 +349,31 @@ h1 {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .08em;
+  text-align: center;
   text-transform: uppercase;
 }
+.links a:hover { background: var(--blue-hover); }
 
-.title { font-size: 22px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-.place { font-size: 16px; line-height: 1.45; color: var(--ink-muted); }
-.arrow { font-size: 20px; color: var(--blue); }
+/* Public seminars and academic talks: event and place under the title */
+.row-event {
+  grid-template-columns: 84px minmax(0, 1fr) 72px;
+  grid-template-areas:
+    "date title links"
+    "date event links"
+    "date place links";
+  row-gap: 2px;
+}
+.row-event .date  { grid-area: date; }
+.row-event .title { grid-area: title; align-self: end; }
+.row-event .event { grid-area: event; }
+.row-event .place { grid-area: place; align-self: start; }
+.row-event .links { grid-area: links; }
+
+/* Homepage: event type at the right */
+.row-home { grid-template-columns: 84px minmax(0, 1fr) 260px 160px; }
+
+/* Essays: title and publication only */
+.row-essay { grid-template-columns: minmax(0, 1fr) 260px 72px; }
 
 
 /* 10. Contact
@@ -492,31 +510,20 @@ h1 {
   .cards { gap: 32px; }
   .card-title { font-size: 26px; }
 
-  /* Activities: one per line, link at the right */
+  /* Activities: one per line */
   .activities { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .activity {
-    grid-template-columns: var(--icon-size) minmax(0, 1fr) auto;
     padding: 20px 0;
     border-bottom: 1px solid var(--rule);
   }
   .activity:first-child { padding-top: 0; }
-  .activity .more { grid-column: 3; align-self: center; margin: 0; font-size: 14px; }
 
-  /* Events: type, title and place stacked beside the date */
+  /* Events: narrower column for the place */
   .list { padding-top: 64px; }
-  .row {
-    grid-template-columns: 84px minmax(0, 1fr) auto;
-    grid-template-areas:
-      "date kind  arrow"
-      "date title arrow"
-      "date place arrow";
-    gap: 6px 28px;
-  }
-  .date  { grid-area: date; }
-  .kind  { grid-area: kind; }
-  .title { grid-area: title; }
-  .place { grid-area: place; }
-  .arrow { grid-area: arrow; }
+  .row { grid-template-columns: 84px minmax(0, 1fr) 200px 72px; column-gap: 28px; }
+  .row-event { grid-template-columns: 84px minmax(0, 1fr) 72px; }
+  .row-home { grid-template-columns: 84px minmax(0, 1fr) 180px 160px; }
+  .row-essay { grid-template-columns: minmax(0, 1fr) 200px 72px; }
 
   .contact { padding-top: 72px; padding-bottom: 64px; }
   .contact-title { margin-bottom: 40px; font-size: 24px; }
@@ -551,12 +558,38 @@ h1 {
   .cards { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .card-logo { margin-bottom: 20px; }
 
-  /* Activities: link goes back under the title */
-  .activity { grid-template-columns: var(--icon-size) minmax(0, 1fr); }
-  .activity .more { grid-column: 2; margin-top: 8px; }
-
   .list { padding-top: 48px; }
-  .row { grid-template-columns: 68px minmax(0, 1fr) auto; column-gap: 16px; padding: 20px 0; }
+
+  /* Events: everything stacked beside the date */
+  .row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-areas:
+      "date title"
+      "date place"
+      "date links";
+    gap: 4px 16px;
+    padding: 20px 0;
+  }
+  .row-event {
+    grid-template-areas:
+      "date title"
+      "date event"
+      "date place"
+      "date links";
+  }
+  .row-essay {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "place"
+      "links";
+  }
+  .date  { grid-area: date; }
+  .title { grid-area: title; align-self: end; }
+  .place { grid-area: place; align-self: start; }
+  .kind { grid-area: links; justify-self: start; margin-top: 8px; }
+  .links { grid-area: links; flex-direction: row; margin-top: 8px; }
+  .links a { min-width: 72px; padding: 8px 16px; }
   .date { align-self: start; }
   .date .day { font-size: 30px; }
   .title { font-size: 19px; }

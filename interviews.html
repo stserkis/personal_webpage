@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interviews — Spyros Tserkis</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
-<link href="./styles.css?v=3" rel="stylesheet">
-<script defer src="./menu.js?v=3"></script>
+<link href="./styles.css?v=14" rel="stylesheet">
+<script defer src="./menu.js?v=14"></script>
 </head>
 <body>
   <div class="band">
@@ -20,6 +20,7 @@
         <a href="index.html#seminars">Public Seminars</a>
         <a href="index.html#talks">Academic Talks</a>
         <a href="interviews.html" aria-current="page">Interviews</a>
+        <a href="index.html#essays">Essays</a>
         <a href="index.html#upcoming">News</a>
         <a href="index.html#contact">Contact</a>
       </nav>
@@ -32,30 +33,30 @@
   </div>
 
   <main>
-    <!-- To add an entry, copy one <a class="row"> block and edit it. Put its link in href. -->
+    <!-- To add an entry, copy one <div class="row"> block and edit it.
+         Button: put the address in href, and write Link or PDF as its text.
+         For a PDF, upload the file to assets and use href="./assets/file-name.pdf".
+         For both, put two <a> buttons inside <span class="links">. For none, delete that <span>. -->
     <section class="wrap list">
       <h2 class="label section-head events-head">All interviews</h2>
-      <a class="row" href="#">
+      <div class="row">
         <span class="date"><span class="mon">[Mon]</span><span class="day">[00]</span><span>[Year]</span></span>
-        <span class="kind"><span>Podcast</span></span>
         <span class="title">[Episode title]</span>
         <span class="place">[Podcast name]</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="#">
+        <span class="links"><a href="#" target="_blank" rel="noopener">Link</a></span>
+      </div>
+      <div class="row">
         <span class="date"><span class="mon">[Mon]</span><span class="day">[00]</span><span>[Year]</span></span>
-        <span class="kind"><span>Radio</span></span>
         <span class="title">[Programme title]</span>
         <span class="place">[Station], [Country]</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="row" href="#">
+        <span class="links"><a href="#" target="_blank" rel="noopener">Link</a></span>
+      </div>
+      <div class="row">
         <span class="date"><span class="mon">[Mon]</span><span class="day">[00]</span><span>[Year]</span></span>
-        <span class="kind"><span>Print</span></span>
         <span class="title">[Article headline]</span>
         <span class="place">[Newspaper or magazine]</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+        <span class="links"><a href="#" target="_blank" rel="noopener">PDF</a></span>
+      </div>
     </section>
   </main>
 
