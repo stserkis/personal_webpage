@@ -8,12 +8,13 @@
    5. Hero            homepage photo and introduction
    6. Intro           title block on the inner pages
    7. Cards           "What I run"
-   8. Activities      "What else I do"
+   8. Activities      "Output"
    9. Events          dated rows (homepage and inner pages)
-  10. Contact         form
-  11. Footer
-  12. TABLET          screens up to 1023px
-  13. PHONE           screens up to 639px
+  10. Papers          filters, search and list
+  11. Contact         form
+  12. Footer
+  13. TABLET          screens up to 1023px
+  14. PHONE           screens up to 639px
    ========================================================================== */
 
 
@@ -35,7 +36,7 @@
   --border: #ddd7ca;
   --rule: #e6e1d6;
 
-  /* Layout (changed for tablet and phone in parts 12 and 13) */
+  /* Layout (changed for tablet and phone in parts 13 and 14) */
   --page-width: 1120px;
   --gutter: 48px;          /* space at the left and right of the page */
   --section-space: 104px;  /* space between sections */
@@ -259,18 +260,19 @@ h1 {
 }
 
 
-/* 8. Activities: "What else I do"
+/* 8. Activities: "Output"
    ==========================================================================
    The small label and the title are centred on the round icon.              */
 .activities {
   --icon-size: 40px;
-  --lines-gap: 1px;        /* space between "OUTREACH" and "Public talks" */
+  --lines-gap: 1px;        /* space between "OUTREACH" and "Talks" */
 
-  /* Icons evenly spaced; the last column is only as wide as its text,
+  /* Each item is as wide as its text, with equal gaps between them,
      so the last item ends at the right edge */
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
-  gap: 32px;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .activity {
@@ -354,7 +356,7 @@ h1 {
 }
 .links a:hover { background: var(--blue-hover); }
 
-/* Public seminars and academic talks: event and place under the title */
+/* Talks: event and place under the title */
 .row-event {
   grid-template-columns: 84px minmax(0, 1fr) 72px;
   grid-template-areas:
@@ -376,7 +378,66 @@ h1 {
 .row-essay { grid-template-columns: minmax(0, 1fr) 260px 72px; }
 
 
-/* 10. Contact
+/* 10. Papers
+   ========================================================================== */
+.lead a { border-bottom: 1px solid rgba(255, 255, 255, .5); color: var(--white); }
+.lead a:hover { border-color: currentColor; color: var(--blue-pale); }
+
+.papers { --filter-label: 64px; }
+.filters { display: grid; gap: 16px; }
+.filter { display: grid; grid-template-columns: var(--filter-label) minmax(0, 1fr); align-items: center; gap: 20px; }
+.filter .label { color: var(--blue); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--white); }
+.chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;  /* below 16px, iPhones zoom in when a field is tapped */
+}
+.search::placeholder { color: var(--ink-muted); opacity: 1; }
+.search:focus-visible { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 0; }
+
+#paper-list { min-height: 60vh; }  /* keeps the page from jumping while searching */
+.year { padding-top: 64px; }
+.empty { margin: 0; padding-top: 64px; font-size: 17px; color: var(--ink-muted); }
+
+.row-paper {
+  grid-template-columns: minmax(0, 1fr) 120px;
+  grid-template-areas:
+    "title links"
+    "event links"
+    "place links";
+  row-gap: 4px;
+}
+.row-paper .title { grid-area: title; margin: 0; font-size: 20px; }
+.row-paper .event { grid-area: event; margin: 0; }
+.row-paper .event strong { font-weight: 600; color: var(--ink); }
+.row-paper .place { grid-area: place; margin: 0; }
+.row-paper .links { grid-area: links; }
+
+
+/* 11. Contact
    ========================================================================== */
 .contact { padding-top: 96px; padding-bottom: 88px; }
 .contact-title {
@@ -430,7 +491,7 @@ h1 {
 .send:hover { background: var(--blue-pale); }
 
 
-/* 11. Footer
+/* 12. Footer
    ========================================================================== */
 .foot { background: var(--navy); color: var(--navy-text); font-size: 14px; }
 .foot-inner {
@@ -449,7 +510,7 @@ h1 {
 .foot-home span { flex: 1; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); text-align: center; }
 
 
-/* 12. TABLET — up to 1023px
+/* 13. TABLET — up to 1023px
    ========================================================================== */
 @media (max-width: 1023px) {
   :root {
@@ -524,13 +585,14 @@ h1 {
   .row-event { grid-template-columns: 84px minmax(0, 1fr) 72px; }
   .row-home { grid-template-columns: 84px minmax(0, 1fr) 180px 160px; }
   .row-essay { grid-template-columns: minmax(0, 1fr) 200px 72px; }
+  .row-paper { grid-template-columns: minmax(0, 1fr) 120px; }
 
   .contact { padding-top: 72px; padding-bottom: 64px; }
   .contact-title { margin-bottom: 40px; font-size: 24px; }
 }
 
 
-/* 13. PHONE — up to 639px (added on top of the tablet rules)
+/* 14. PHONE — up to 639px (added on top of the tablet rules)
    ========================================================================== */
 @media (max-width: 639px) {
   :root {
@@ -584,6 +646,22 @@ h1 {
       "place"
       "links";
   }
+  .row-paper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "event"
+      "place"
+      "links";
+  }
+  .row-paper .title { font-size: 19px; }
+  .row-paper .links { justify-self: start; }
+  .filter { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .filters { gap: 20px; }
+  .chip { padding: 11px 16px; }
+  .search { max-width: none; padding: 13px 16px; }
+  .year { padding-top: 48px; }
+
   .date  { grid-area: date; }
   .title { grid-area: title; align-self: end; }
   .place { grid-area: place; align-self: start; }
