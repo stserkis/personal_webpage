@@ -10,7 +10,7 @@
    7. Cards           "What I run"
    8. Activities      "Output"
    9. Events          dated rows (homepage and inner pages)
-  10. Papers          filters, search and list
+  10. Papers          search and list
   11. Contact         form
   12. Footer
   13. TABLET          screens up to 1023px
@@ -337,6 +337,7 @@ h1 {
 .date .day { font-size: 36px; font-weight: 300; line-height: 1.05; color: var(--ink); }
 
 .title { font-size: 22px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.row .title .label { margin-left: 10px; color: var(--blue); white-space: nowrap; }  /* GREEK or ENGLISH, on talks and interviews */
 .place { font-size: 16px; line-height: 1.45; color: var(--ink-muted); }
 .event { font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
 
@@ -384,25 +385,8 @@ h1 {
 .lead a:hover { border-color: currentColor; color: var(--blue-pale); }
 
 .papers { --filter-label: 64px; }
-.filters { display: grid; gap: 16px; }
 .filter { display: grid; grid-template-columns: var(--filter-label) minmax(0, 1fr); align-items: center; gap: 20px; }
 .filter .label { color: var(--blue); }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  font-size: 15px;
-  line-height: 20px;
-  cursor: pointer;
-}
-.chip:hover { border-color: var(--blue); color: var(--blue); }
-.chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--white); }
-.chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 .search {
   width: 100%;
@@ -505,9 +489,9 @@ h1 {
 .foot a { color: var(--white); }
 .foot a:hover { color: var(--blue-pale); }
 
-/* Homepage: centred, with a line separating it from the form */
-.foot-home .foot-inner { justify-content: center; padding-top: 0; padding-bottom: 40px; }
-.foot-home span { flex: 1; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); text-align: center; }
+/* Homepage: a line separates it from the form */
+.foot-home .foot-inner { padding-top: 0; padding-bottom: 40px; }
+.foot-home span { flex: 1; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
 
 
 /* 13. TABLET — up to 1023px
@@ -657,8 +641,6 @@ h1 {
   .row-paper .title { font-size: 19px; }
   .row-paper .links { justify-self: start; }
   .filter { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .filters { gap: 20px; }
-  .chip { padding: 11px 16px; }
   .search { max-width: none; padding: 13px 16px; }
   .year { padding-top: 48px; }
 

@@ -9,7 +9,8 @@
    links   the word before each address becomes the button's text;
            the first address is also used for the title
    Use "…" as an author to shorten a long list.
-   "selected" is used only on the lab website and has no effect here.
+   "type", "area" and "selected" are used only on the lab website and have
+   no effect here.
    ========================================================================== */
 const PUBLICATIONS = [
   {
@@ -284,13 +285,10 @@ const PUBLICATIONS = [
    ========================================================================== */
 (function () {
   const ME = 'S. Tserkis';  // shown in bold
-  const AREAS = { theory: 'Theory', applications: 'Applications' };
-  const TYPES = { journal: 'Journal', conference: 'Conference', preprint: 'Preprint', workshop: 'Workshop', thesis: 'Thesis' };
 
   const list = document.getElementById('paper-list');
   const count = document.getElementById('paper-count');
   const search = document.getElementById('paper-search');
-  const state = { area: 'all', type: 'all' };
 
   function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -326,8 +324,6 @@ const PUBLICATIONS = [
   function show() {
     const query = searchable(search.value.trim());
     const papers = PUBLICATIONS.filter((p) =>
-      (state.area === 'all' || [].concat(p.area || []).includes(state.area)) &&
-      (state.type === 'all' || p.type === state.type) &&
       searchable([p.title, p.venue, p.collaboration || '', p.authors.join(' ')].join(' ')).includes(query)
     );
     const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
@@ -335,26 +331,10 @@ const PUBLICATIONS = [
       <section class="year">
         <h2 class="label section-head events-head">${year}</h2>
         ${papers.filter((p) => p.year === year).map(row).join('')}
-      </section>`).join('') || '<p class="empty">No papers match these filters.</p>';
+      </section>`).join('') || '<p class="empty">No papers match this search.</p>';
     count.textContent = papers.length + (papers.length === 1 ? ' paper' : ' papers');
   }
 
-  function chips(name, options) {
-    const box = document.querySelector(`[data-filter="${name}"]`);
-    box.innerHTML = Object.entries(options).map(([value, text]) =>
-      `<button class="chip" type="button" data-value="${value}" aria-pressed="${value === 'all'}">${text}</button>`).join('');
-    box.addEventListener('click', (event) => {
-      const chip = event.target.closest('.chip');
-      if (!chip) return;
-      state[name] = chip.dataset.value;
-      box.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      show();
-    });
-  }
-
-  const usedTypes = Object.fromEntries(PUBLICATIONS.map((p) => [p.type, TYPES[p.type]]));
-  chips('area', { all: 'All areas', ...AREAS });
-  chips('type', { all: 'All types', ...usedTypes });
   search.addEventListener('input', show);
   show();
 })();
