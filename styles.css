@@ -1,0 +1,675 @@
+/* ==========================================================================
+   Spyros Tserkis — one stylesheet for every page
+
+   1. Settings        colours, spacing and sizes used everywhere
+   2. Base            page defaults
+   3. Shared          page width, section headings, small labels
+   4. Header          name, menu
+   5. Hero            homepage photo and introduction
+   6. Intro           title block on the inner pages
+   7. Cards           "What I run"
+   8. Activities      "Output"
+   9. Events          dated rows (homepage and inner pages)
+  10. Papers          search and list
+  11. Contact         form
+  12. Footer
+  13. TABLET          screens up to 1023px
+  14. PHONE           screens up to 639px
+   ========================================================================== */
+
+
+/* 1. Settings
+   ========================================================================== */
+:root {
+  /* Colours */
+  --paper: #fbfaf7;
+  --white: #ffffff;
+  --ink: #22201c;
+  --ink-soft: #4a463e;
+  --ink-muted: #6d685e;
+  --blue: #274472;
+  --blue-hover: #3d5a85;
+  --blue-pale: #c9d6ea;
+  --blue-wash: #e3e9f3;
+  --navy: #1b2433;
+  --navy-text: #aeb8c8;
+  --border: #ddd7ca;
+  --rule: #e6e1d6;
+
+  /* Layout (changed for tablet and phone in parts 13 and 14) */
+  --page-width: 1120px;
+  --gutter: 48px;          /* space at the left and right of the page */
+  --section-space: 104px;  /* space between sections */
+  --h1-size: 54px;
+
+  /* Header and homepage photo */
+  --bar-top: 36px;         /* space above the name and menu */
+  --photo-top: 99px;       /* space above and below the photo */
+
+  --font: 'Source Sans 3', 'Myriad Pro', Myriad, system-ui, sans-serif;
+}
+
+
+/* 2. Base
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--blue-hover); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+h1 {
+  margin: 0 0 22px;
+  font-size: var(--h1-size);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+
+/* 3. Shared
+   ========================================================================== */
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section { padding-bottom: var(--section-space); }
+.section-first { padding-top: calc(var(--section-space) * .4); }  /* small gap below the hero */
+
+.label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--blue);
+}
+
+/* "Visit the lab →", "All events →" and similar */
+.more { margin: 0; font-size: 14px; color: var(--blue); }
+
+/* Places the menu links jump to: brief highlight on arrival */
+.jump { scroll-margin-top: 48px; }
+.jump:target { animation: arrive 2.4s ease-out; }
+
+@keyframes arrive {
+  0%, 35% { background: var(--blue-wash); box-shadow: 0 0 0 16px var(--blue-wash); }
+  100%    { background: transparent;      box-shadow: 0 0 0 16px transparent; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* 4. Header
+   ========================================================================== */
+.band { background: var(--navy); color: var(--white); }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: var(--bar-top);
+}
+
+.name { font-size: 20px; font-weight: 600; line-height: 29px; color: var(--white); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 8px 30px; font-size: 15px; }
+@media (max-width: 1119px) { .nav { column-gap: 20px; } }  /* keeps the menu on one line on small laptops */
+.nav a { color: rgba(255, 255, 255, .82); }
+.nav a[aria-current] {
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, .7);
+  color: var(--white);
+}
+.name:hover,
+.nav a:hover { color: var(--blue-pale); }
+
+.nav-toggle { display: none; }  /* shown on tablet and phone */
+
+
+/* 5. Hero
+   ========================================================================== */
+.hero-body {
+  display: flex;
+  gap: 56px;
+  /* The space below the photo equals the space between the menu and the photo */
+  padding-top: calc(var(--photo-top) - 3px);
+  padding-bottom: var(--photo-top);
+}
+
+/* The photo takes its height from the text beside it */
+.portrait { position: relative; flex: none; width: 340px; }
+.portrait img {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 3px);
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 4px;
+}
+
+.hero-text { flex: 1; min-width: 0; max-width: 720px; text-align: right; }
+.hero-text .label { margin: 0 -.16em 22px 0; color: var(--blue-pale); }
+.hero-text h1 { margin-bottom: 26px; }
+
+.lead {
+  max-width: 34em;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .88);
+}
+.hero-text .lead { margin: 0 0 30px auto; }
+
+.buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin: 0; }
+
+.button {
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 6px;
+  background: rgba(27, 36, 51, .4);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.button:hover { border-color: var(--blue-pale); color: var(--blue-pale); }
+
+.button-solid,
+.button-solid:hover { border-color: var(--white); background: var(--white); color: var(--navy); }
+.button-solid:hover { border-color: var(--blue-pale); background: var(--blue-pale); }
+
+/* Short bio, below the hero */
+.bio {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: justify;  /* both edges line up */
+  color: var(--ink-soft);
+}
+.bio a { color: var(--blue); }
+.bio a:hover { color: var(--blue-hover); }
+
+
+/* 6. Intro (inner pages)
+   ========================================================================== */
+.intro { padding-top: 88px; padding-bottom: 80px; }
+.intro .label { margin-bottom: 22px; color: var(--blue-pale); }
+
+
+/* 7. Cards: "What I run"
+   ========================================================================== */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+.card { display: block; }
+
+.card-logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.logo-lab { width: 72%; }
+.logo-reason { width: 46%; }
+
+.card .label { margin-bottom: 10px; color: var(--blue); }
+.card-title {
+  margin: 0 0 14px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.card-text {
+  max-width: 32em;
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+
+/* 8. Activities: "Output"
+   ==========================================================================
+   The small label and the title are centred on the round icon.              */
+.activities {
+  --icon-size: 40px;
+  --lines-gap: 1px;        /* space between "OUTREACH" and "Talks" */
+
+  /* Each item is as wide as its text, with equal gaps between them,
+     so the last item ends at the right edge */
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: var(--icon-size) auto;
+  justify-content: start;
+  column-gap: 18px;
+  align-content: start;
+  align-items: center;
+}
+
+.activity-icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 50%;
+  background: var(--blue);
+}
+.activity-icon svg { width: 52%; height: 52%; }
+
+.activity > div { position: relative; top: 1px; }  /* centres the letters, not just their lines */
+
+.activity .label {
+  margin-bottom: var(--lines-gap);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--blue);
+}
+.activity-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+
+/* 9. Events: dated rows
+   ========================================================================== */
+.list { padding-top: 88px; }
+.list:last-of-type { padding-bottom: var(--section-space); }
+.events-head { margin-bottom: 12px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 260px 72px;
+  align-items: center;
+  column-gap: 36px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.date {
+  padding: 8px 0 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+.date span { display: block; font-size: 12px; color: var(--ink-muted); }
+.date .mon { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.date .day { font-size: 36px; font-weight: 300; line-height: 1.05; color: var(--ink); }
+
+.title { font-size: 22px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.row .title .label { margin-left: 10px; color: var(--blue); white-space: nowrap; }  /* GREEK or ENGLISH, on talks and interviews */
+.place { font-size: 16px; line-height: 1.45; color: var(--ink-muted); }
+.event { font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+
+/* Blue pills: Link and PDF buttons, and the event type on the homepage (not a link) */
+.links { display: flex; flex-direction: column; gap: 8px; }
+.links a,
+.kind {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.links a:hover { background: var(--blue-hover); }
+
+/* Talks: event and place under the title */
+.row-event {
+  grid-template-columns: 84px minmax(0, 1fr) 72px;
+  grid-template-areas:
+    "date title links"
+    "date event links"
+    "date place links";
+  row-gap: 2px;
+}
+.row-event .date  { grid-area: date; }
+.row-event .title { grid-area: title; align-self: end; }
+.row-event .event { grid-area: event; }
+.row-event .place { grid-area: place; align-self: start; }
+.row-event .links { grid-area: links; }
+
+/* Homepage: event type at the right */
+.row-home { grid-template-columns: 84px minmax(0, 1fr) 260px 160px; }
+
+/* Essays: title and publication only */
+.row-essay { grid-template-columns: minmax(0, 1fr) 260px 72px; }
+
+
+/* 10. Papers
+   ========================================================================== */
+.lead a { border-bottom: 1px solid rgba(255, 255, 255, .5); color: var(--white); }
+.lead a:hover { border-color: currentColor; color: var(--blue-pale); }
+
+.papers { --filter-label: 64px; }
+.filter { display: grid; grid-template-columns: var(--filter-label) minmax(0, 1fr); align-items: center; gap: 20px; }
+.filter .label { color: var(--blue); }
+
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;  /* below 16px, iPhones zoom in when a field is tapped */
+}
+.search::placeholder { color: var(--ink-muted); opacity: 1; }
+.search:focus-visible { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 0; }
+
+#paper-list { min-height: 60vh; }  /* keeps the page from jumping while searching */
+.year { padding-top: 64px; }
+.empty { margin: 0; padding-top: 64px; font-size: 17px; color: var(--ink-muted); }
+
+.row-paper {
+  grid-template-columns: minmax(0, 1fr) 120px;
+  grid-template-areas:
+    "title links"
+    "event links"
+    "place links";
+  row-gap: 4px;
+}
+.row-paper .title { grid-area: title; margin: 0; font-size: 20px; }
+.row-paper .event { grid-area: event; margin: 0; }
+.row-paper .event strong { font-weight: 600; color: var(--ink); }
+.row-paper .place { grid-area: place; margin: 0; }
+.row-paper .links { grid-area: links; }
+
+
+/* 11. Contact
+   ========================================================================== */
+.contact { padding-top: 96px; padding-bottom: 88px; }
+.contact-title {
+  margin: 0 0 56px;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--navy-text);
+}
+.contact-title strong { font-weight: 600; color: var(--white); }
+
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field-wide { grid-column: 1 / -1; }
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--white);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;  /* below 16px, iPhones zoom in when a field is tapped */
+}
+.field textarea { resize: vertical; }
+.field :focus-visible { outline: 2px solid var(--blue-pale); outline-offset: 2px; }
+
+.send {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.send:hover { background: var(--blue-pale); }
+
+
+/* 12. Footer
+   ========================================================================== */
+.foot { background: var(--navy); color: var(--navy-text); font-size: 14px; }
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+.foot a { color: var(--white); }
+.foot a:hover { color: var(--blue-pale); }
+
+/* Homepage: a line separates it from the form */
+.foot-home .foot-inner { padding-top: 0; padding-bottom: 40px; }
+.foot-home span { flex: 1; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
+
+
+/* 13. TABLET — up to 1023px
+   ========================================================================== */
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 40px;
+    --section-space: 80px;
+    --h1-size: 42px;
+    --bar-top: 28px;
+    --photo-top: 56px;
+  }
+
+  /* Header: links fold into a Menu button (menu.js opens it).
+     If scripts are off, the links simply stay visible. */
+  @media (scripting: enabled) {
+    .bar { align-items: center; }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 6px;
+      background: none;
+      color: var(--white);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .nav-toggle-lines {
+      width: 16px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 2px 0;
+    }
+
+    .nav { display: none; }
+    .nav.is-open {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 32px;
+      flex-basis: 100%;
+      font-size: 17px;
+    }
+    .nav a,
+    .nav a[aria-current] {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .nav a[aria-current] { font-weight: 600; }
+  }
+
+  .hero-body { gap: 40px; }
+  .portrait { width: 280px; }
+
+  .intro { padding-top: 64px; padding-bottom: 64px; }
+
+  .cards { gap: 32px; }
+  .card-title { font-size: 26px; }
+
+  /* Activities: one per line */
+  .activities { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .activity {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .activity:first-child { padding-top: 0; }
+
+  /* Events: narrower column for the place */
+  .list { padding-top: 64px; }
+  .row { grid-template-columns: 84px minmax(0, 1fr) 200px 72px; column-gap: 28px; }
+  .row-event { grid-template-columns: 84px minmax(0, 1fr) 72px; }
+  .row-home { grid-template-columns: 84px minmax(0, 1fr) 180px 160px; }
+  .row-essay { grid-template-columns: minmax(0, 1fr) 200px 72px; }
+  .row-paper { grid-template-columns: minmax(0, 1fr) 120px; }
+
+  .contact { padding-top: 72px; padding-bottom: 64px; }
+  .contact-title { margin-bottom: 40px; font-size: 24px; }
+}
+
+
+/* 14. PHONE — up to 639px (added on top of the tablet rules)
+   ========================================================================== */
+@media (max-width: 639px) {
+  :root {
+    --gutter: 20px;
+    --section-space: 64px;
+    --h1-size: 34px;
+    --bar-top: 20px;
+  }
+
+  .nav.is-open { grid-template-columns: minmax(0, 1fr); }
+
+  /* Hero: photo above the text */
+  .hero-body { flex-direction: column; gap: 32px; padding-top: 36px; padding-bottom: 56px; }
+  .portrait { width: 100%; aspect-ratio: 1; }
+  .portrait img { top: 0; height: 100%; }
+  .hero-text { text-align: left; }
+  .hero-text .label { margin: 0 0 16px; }
+  .hero-text h1 { margin-bottom: 18px; }
+  .hero-text .lead { margin: 0 0 26px; }
+  .buttons { justify-content: flex-start; }
+  .button { flex: 1 1 auto; }
+
+  .bio { -webkit-hyphens: auto; hyphens: auto; }  /* avoids wide gaps between words */
+
+  .intro { padding-top: 48px; padding-bottom: 48px; }
+
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .card-logo { margin-bottom: 20px; }
+
+  .list { padding-top: 48px; }
+
+  /* Events: everything stacked beside the date */
+  .row {
+    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-areas:
+      "date title"
+      "date place"
+      "date links";
+    gap: 4px 16px;
+    padding: 20px 0;
+  }
+  .row-event {
+    grid-template-areas:
+      "date title"
+      "date event"
+      "date place"
+      "date links";
+  }
+  .row-essay {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "place"
+      "links";
+  }
+  .row-paper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "event"
+      "place"
+      "links";
+  }
+  .row-paper .title { font-size: 19px; }
+  .row-paper .links { justify-self: start; }
+  .filter { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .search { max-width: none; padding: 13px 16px; }
+  .year { padding-top: 48px; }
+
+  .date  { grid-area: date; }
+  .title { grid-area: title; align-self: end; }
+  .place { grid-area: place; align-self: start; }
+  .kind { grid-area: links; justify-self: start; margin-top: 8px; }
+  .links { grid-area: links; flex-direction: row; margin-top: 8px; }
+  .links a { min-width: 72px; padding: 8px 16px; }
+  .date { align-self: start; }
+  .date .day { font-size: 30px; }
+  .title { font-size: 19px; }
+
+  .contact { padding-top: 56px; padding-bottom: 48px; }
+  .contact-title { margin-bottom: 32px; font-size: 20px; line-height: 1.4; }
+  .contact-title strong { display: block; }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .send { justify-self: stretch; }
+}
