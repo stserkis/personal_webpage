@@ -242,14 +242,22 @@ h1 {
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
 .card { display: block; }
 
+/* The 4:3 shape comes from the padding and the logo is centred by position:
+   older iPhones do not centre a grid item in a box sized by aspect-ratio */
 .card-logo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
+  position: relative;
+  padding-top: 75%;
   margin-bottom: 26px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 4px;
+}
+.card-logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 }
 .logo-lab { width: 72%; }
 .logo-reason { width: 46%; }
