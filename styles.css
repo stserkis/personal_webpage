@@ -436,7 +436,7 @@ h1 {
    ========================================================================== */
 .contact { padding-top: 96px; padding-bottom: 88px; }
 .contact-title {
-  margin: 0 0 56px;
+  margin: 0 0 20px;
   font-size: 28px;
   font-weight: 400;
   letter-spacing: .14em;
@@ -445,6 +445,9 @@ h1 {
   color: var(--navy-text);
 }
 .contact-title strong { font-weight: 600; color: var(--white); }
+.contact-intro { margin: 0 0 48px; text-align: center; color: var(--navy-text); }
+.contact-intro a { color: var(--white); text-decoration: none; }
+.contact-intro a:hover { color: var(--blue-pale); }
 
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field-wide { grid-column: 1 / -1; }
@@ -583,7 +586,8 @@ h1 {
   .row-paper { grid-template-columns: minmax(0, 1fr) 120px; }
 
   .contact { padding-top: 72px; padding-bottom: 64px; }
-  .contact-title { margin-bottom: 40px; font-size: 24px; }
+  .contact-title { margin-bottom: 16px; font-size: 24px; }
+  .contact-intro { margin-bottom: 36px; }
 }
 
 
@@ -668,7 +672,8 @@ h1 {
   .title { font-size: 19px; }
 
   .contact { padding-top: 56px; padding-bottom: 48px; }
-  .contact-title { margin-bottom: 32px; font-size: 20px; line-height: 1.4; }
+  .contact-title { margin-bottom: 14px; font-size: 20px; line-height: 1.4; }
+  .contact-intro { margin-bottom: 28px; }
   .contact-title strong { display: block; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .send { justify-self: stretch; }
