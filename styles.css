@@ -93,7 +93,7 @@ h1 {
 }
 
 .section { padding-bottom: var(--section-space); }
-.section-first { padding-top: var(--section-space); }
+.section-first { padding-top: calc(var(--section-space) * .4); }  /* small gap below the hero */
 
 .label {
   margin: 0;
@@ -218,6 +218,17 @@ h1 {
 .button-solid,
 .button-solid:hover { border-color: var(--white); background: var(--white); color: var(--navy); }
 .button-solid:hover { border-color: var(--blue-pale); background: var(--blue-pale); }
+
+/* Short bio, below the hero */
+.bio {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: justify;  /* both edges line up */
+  color: var(--ink-soft);
+}
+.bio a { color: var(--blue); }
+.bio a:hover { color: var(--blue-hover); }
 
 
 /* 6. Intro (inner pages)
@@ -598,6 +609,8 @@ h1 {
   .hero-text .lead { margin: 0 0 26px; }
   .buttons { justify-content: flex-start; }
   .button { flex: 1 1 auto; }
+
+  .bio { -webkit-hyphens: auto; hyphens: auto; }  /* avoids wide gaps between words */
 
   .intro { padding-top: 48px; padding-bottom: 48px; }
 
